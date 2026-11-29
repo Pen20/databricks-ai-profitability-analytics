@@ -1,0 +1,25 @@
+
+# Python environment
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Credentials and local configuration
+.env
+.env.*
+!.env.example
+.databrickscfg
+.databricks/
+*.pem
+*.key
+
+# Downloaded datasets
+data/raw/
+data/processed/
+
+# Local files
+.DS_Store
+Thumbs.db
+.vscode/

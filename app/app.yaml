@@ -1,0 +1,16 @@
+command:
+  - streamlit
+  - run
+  - app.py
+  - --server.address=0.0.0.0
+  - --server.port=8000
+
+env:
+  - name: DATABRICKS_WAREHOUSE_ID
+    value: "bfb177294e375d3f"
+
+  - name: FINANCIAL_TABLE
+    value: "workspace.default.silver_financial_sales"
+
+  - name: GENIE_SPACE_ID
+    valueFrom: genie-space
