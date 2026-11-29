@@ -169,3 +169,48 @@ Machine Learning | Software Engineering
 ## License
 
 MIT License.
+
+## Application Lifecycle and Restart Instructions
+
+The Profitability Intelligence App is deployed using Databricks Free Edition.
+
+Due to Free Edition compute limitations, the application may automatically stop after 24 hours of continuous runtime or become temporarily unavailable when compute quotas are exhausted.
+
+### Restart the application
+
+If the application displays "App Not Available", restart it using the Databricks CLI:
+
+```bash
+databricks apps start profitability-intelligence-app \
+  --profile profitability
+```
+
+### Check application status
+
+```bash
+databricks apps get profitability-intelligence-app \
+  --profile profitability
+```
+
+Wait until the compute status is `ACTIVE` and the application status is `RUNNING`.
+
+### Stop the application manually
+
+```bash
+databricks apps stop profitability-intelligence-app \
+  --profile profitability
+```
+
+### Access the application
+
+[Launch Profitability Intelligence App](https://profitability-intelligence-app-7474659184271032.aws.databricksapps.com/)
+
+### Important notes
+
+- Restarting the application does not require redeploying the source code.
+- Existing datasets, tables, dashboards, and Genie configurations are preserved.
+- The application URL remains unchanged.
+- Availability depends on Databricks compute quotas and workspace permissions.
+- The `profitability` CLI profile must be configured and authenticated.
+- Screenshots and source code remain available on GitHub when the live application is unavailable.
+
